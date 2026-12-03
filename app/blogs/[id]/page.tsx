@@ -32,9 +32,6 @@ const BlogContent = async ({ params }: { params: Promise<{ id: string }> }) => {
   );
 };
 
-/* Newer Next.JS versions using instant navigation give error 'Next.js encountered uncached or runtime data during prerendering'
-without Suspense while using params.
-More info: https://nextjs.org/docs/app/guides/instant-navigation*/
 const BlogPage = async (props: PageProps<"/blogs/[id]">) => {
   return (
     <Suspense fallback={<p>Loading blog...</p>}>
