@@ -29,6 +29,13 @@
       "when": 1796239331295,
       "tag": "0003_salty_robbie_robertson",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796292634816,
+      "tag": "0004_silky_namor",
+      "breakpoints": true
     }
   ]
 }

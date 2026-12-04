@@ -6,7 +6,7 @@ import { useNotification } from "@/app/components/NotificationContext";
 import { useRouter } from "next/navigation";
 import FormField from "@/app/components/FormField";
 import PageHeader from "@/app/components/PageHeader";
-import SubmitButton from "@/app/components/SubmitButton";
+import Button from "@/app/components/Button";
 
 const NewBlog = () => {
   const initialState = {
@@ -51,7 +51,7 @@ const NewBlog = () => {
           defaultValue={state.values.url}
           errorMessage={state.errors.url}
         />
-        <SubmitButton label="Create" />
+        <Button label="Create" />
       </form>
     </div>
   );

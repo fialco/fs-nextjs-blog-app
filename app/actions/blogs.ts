@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { addBlog, incrementLikes } from "../services/blogs";
+import { addBlogToReadingList } from "../services/readingList";
 
 interface Errors {
   title?: string;
@@ -50,7 +51,8 @@ export const createBlog = async (
     };
   }
 
-  await addBlog(title, author, url);
+  const blogId = await addBlog(title, author, url);
+  await addBlogToReadingList(blogId[0].id);
 
   revalidatePath("/blogs");
   return {
@@ -65,6 +67,12 @@ export const incrementBlogLikes = async (formData: FormData) => {
   await incrementLikes(id);
   revalidatePath(`/blogs/${id}`);
   revalidatePath("/blogs");
+};
+
+export const blogToReadingList = async (formData: FormData) => {
+  const id = Number(formData.get("id"));
+  await addBlogToReadingList(id);
+  revalidatePath(`/blogs/${id}`);
 };
 
 export const searchBlogs = async (formData: FormData) => {

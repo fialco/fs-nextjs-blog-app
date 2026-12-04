@@ -11,13 +11,23 @@ export const getBlogById = async (id: number) => {
   return db.query.blogs.findFirst({ where: eq(blogs.id, id) });
 };
 
+export const getBlogWithUsersReadingListEntry = async (id: number) => {
+  return db.query.blogs.findFirst({
+    where: eq(blogs.id, id),
+    with: { readingList: true },
+  });
+};
+
 export const addBlog = async (title: string, author: string, url: string) => {
   const user = await getCurrentUser();
   if (!user) {
     throw new Error("Not logged in");
   }
 
-  await db.insert(blogs).values({ title, author, url, userId: user.id });
+  return await db
+    .insert(blogs)
+    .values({ title, author, url, userId: user.id })
+    .returning();
 };
 
 export const incrementLikes = async (id: number) => {

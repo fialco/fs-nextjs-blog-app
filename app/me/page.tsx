@@ -1,9 +1,11 @@
 import { unauthorized } from "next/navigation";
 import { generateToken } from "../actions/me";
 import PageHeader from "../components/PageHeader";
-import SubmitButton from "../components/SubmitButton";
+import Button from "../components/Button";
 import { Suspense } from "react";
 import { getCurrentUser } from "../services/session";
+import { getUsersReadingList } from "../services/readingList";
+import Link from "next/link";
 
 const MeContent = async () => {
   const user = await getCurrentUser();
@@ -11,6 +13,11 @@ const MeContent = async () => {
   if (!user) {
     unauthorized();
   }
+
+  const readingList = await getUsersReadingList(user.id);
+
+  const unreadBlogs = readingList.filter((blogs) => !blogs.read);
+  const readBlogs = readingList.filter((blogs) => blogs.read);
 
   return (
     <div>
@@ -22,6 +29,30 @@ const MeContent = async () => {
         Username: <span className="text-gray-500">{user.username}</span>
       </div>
       <hr />
+      <h3 className="text-2xl font-bold my-4">Reading List</h3>
+      <p className="mb-4 font-semibold">Unread ({unreadBlogs.length})</p>
+      {unreadBlogs.map((blog) => (
+        <div key={blog.id} className="bg-gray-200 p-3 mb-4">
+          <Link
+            href={`/blogs/${blog.blog.id}`}
+            className="text-blue-600 hover:underline"
+          >
+            {blog.blog.title}
+          </Link>
+        </div>
+      ))}
+      <p className="mb-4 font-semibold">Read ({readBlogs.length})</p>
+      {readBlogs.map((blog) => (
+        <div key={blog.id} className="bg-gray-200 p-3 mb-4">
+          <Link
+            href={`/blogs/${blog.blog.id}`}
+            className="text-blue-600 hover:underline"
+          >
+            {blog.blog.title}
+          </Link>{" "}
+        </div>
+      ))}
+      <hr />
       <h3 className="text-2xl font-bold my-4">API Token</h3>
       <p className="text-gray-500 mb-4">Current token:</p>
       <div className="bg-gray-200 mb-4 p-2">
@@ -29,7 +60,7 @@ const MeContent = async () => {
       </div>
       <form action={generateToken}>
         <input type="hidden" name="username" value={user.username} />
-        <SubmitButton label="Generate New Token" />
+        <Button label="Generate New Token" color="blue" />
       </form>
     </div>
   );

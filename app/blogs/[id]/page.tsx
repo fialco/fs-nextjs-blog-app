@@ -1,33 +1,41 @@
 import { notFound } from "next/navigation";
-import { getBlogById } from "../../services/blogs";
-import { incrementBlogLikes } from "@/app/actions/blogs";
+import { getBlogWithUsersReadingListEntry } from "../../services/blogs";
+import { blogToReadingList, incrementBlogLikes } from "@/app/actions/blogs";
 import { Suspense } from "react";
 import PageHeader from "@/app/components/PageHeader";
-import SubmitButton from "@/app/components/SubmitButton";
+import Button from "@/app/components/Button";
 
 const BlogContent = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
-  const blog = await getBlogById(Number(id));
+  const blog = await getBlogWithUsersReadingListEntry(Number(id));
 
   if (!blog) {
     notFound();
   }
+  const readingListEntry = blog.readingList[0];
 
   return (
     <div>
       <PageHeader title={blog.title} />
-      <p className="mb-4 font-semibold">Author: {blog.author}</p>
-      <p className="mb-4 font-semibold">
-        URL:{" "}
-        <a href={blog.url} className="text-blue-600 hover:underline">
-          {blog.url}
-        </a>{" "}
-      </p>
-      <p className="mb-4 font-semibold">Likes: {blog.likes}</p>
-      <form action={incrementBlogLikes}>
-        <input type="hidden" name="id" value={blog.id} />
-        <SubmitButton label="Like" />
-      </form>
+      <p className="text-gray-500 mb-4 font-semibold">By {blog.author}</p>
+      <div className="mb-4 flex gap-4 items-center">
+        <p className="font-semibold">Likes: {blog.likes}</p>
+        <form action={incrementBlogLikes}>
+          <input type="hidden" name="id" value={blog.id} />
+          <Button label="Like" />
+        </form>
+        {readingListEntry ? (
+          <Button label="Added to reading list" color="green" disabled={true} />
+        ) : (
+          <form action={blogToReadingList}>
+            <input type="hidden" name="id" value={blog.id} />
+            <Button label="Add to reading list" color="green" />
+          </form>
+        )}
+      </div>
+      <a href={blog.url} className="text-blue-600 hover:underline">
+        {blog.url}
+      </a>
     </div>
   );
 };

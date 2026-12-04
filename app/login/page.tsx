@@ -6,7 +6,7 @@ import { useState } from "react";
 import PageHeader from "../components/PageHeader";
 import Link from "next/link";
 import FormField from "../components/FormField";
-import SubmitButton from "../components/SubmitButton";
+import Button from "../components/Button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,7 +37,7 @@ export default function LoginPage() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <FormField label="Username" name="username" required />
         <FormField label="Password" name="password" type="password" required />
-        <SubmitButton label="Login" />
+        <Button label="Login" />
       </form>
       <p className="mt-4">
         Don&apos;t have an account?{" "}
