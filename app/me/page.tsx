@@ -1,5 +1,5 @@
 import { unauthorized } from "next/navigation";
-import { generateToken } from "../actions/me";
+import { generateToken, markBlogRead } from "../actions/me";
 import PageHeader from "../components/PageHeader";
 import Button from "../components/Button";
 import { Suspense } from "react";
@@ -32,13 +32,20 @@ const MeContent = async () => {
       <h3 className="text-2xl font-bold my-4">Reading List</h3>
       <p className="mb-4 font-semibold">Unread ({unreadBlogs.length})</p>
       {unreadBlogs.map((blog) => (
-        <div key={blog.id} className="bg-gray-200 p-3 mb-4">
+        <div
+          key={blog.id}
+          className="bg-gray-200 p-3 mb-4 flex gap-2 items-center justify-between"
+        >
           <Link
             href={`/blogs/${blog.blog.id}`}
             className="text-blue-600 hover:underline"
           >
             {blog.blog.title}
           </Link>
+          <form action={markBlogRead}>
+            <input type="hidden" name="blogId" value={blog.blog.id} />
+            <Button label="Mark as read" color="green" />
+          </form>
         </div>
       ))}
       <p className="mb-4 font-semibold">Read ({readBlogs.length})</p>

@@ -2,6 +2,7 @@ import { readingList } from "@/db/schema";
 import { getCurrentUser } from "./session";
 import { db } from "@/db";
 import { and, eq } from "drizzle-orm";
+import { getBlogById } from "./blogs";
 
 export const addBlogToReadingList = async (blogId: number) => {
   const user = await getCurrentUser();
@@ -13,7 +14,6 @@ export const addBlogToReadingList = async (blogId: number) => {
     where: and(eq(readingList.blogId, blogId), eq(readingList.userId, user.id)),
   });
 
-  console.log(listEntry, "skldfjklsdjkl");
   if (listEntry) {
     throw new Error("Blog already in reading list");
   }
@@ -26,4 +26,22 @@ export const getUsersReadingList = async (userId: number) => {
     where: eq(readingList.userId, userId),
     with: { blog: true },
   });
+};
+
+export const markBlogAsRead = async (blogId: number) => {
+  const blog = await getBlogById(blogId);
+  const user = await getCurrentUser();
+
+  if (!user) {
+    throw new Error("Not logged in");
+  }
+
+  if (blog) {
+    await db
+      .update(readingList)
+      .set({ read: true })
+      .where(
+        and(eq(readingList.blogId, blog.id), eq(readingList.userId, user.id)),
+      );
+  }
 };
