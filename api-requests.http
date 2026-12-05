@@ -2,3 +2,13 @@
 GET http://localhost:3000/api/me
 Authorization: Bearer 
 
+###
+
+POST http://localhost:3000/api/testing/users
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "name": "Test User",
+  "password": "testpass123",
+}

@@ -5,6 +5,7 @@ import { users } from "@/db/schema";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
+import { addUser } from "../services/users";
 
 interface Errors {
   username?: string;
@@ -68,9 +69,7 @@ export const registerUser = async (
     };
   }
 
-  const passwordHash = await bcrypt.hash(password, 10);
-
-  await db.insert(users).values({ username, name, passwordHash });
+  await addUser(username, name, password);
 
   redirect("/login");
 };
