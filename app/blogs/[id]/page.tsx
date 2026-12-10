@@ -4,8 +4,10 @@ import { blogToReadingList, incrementBlogLikes } from "@/app/actions/blogs";
 import { Suspense } from "react";
 import PageHeader from "@/app/components/PageHeader";
 import Button from "@/app/components/Button";
+import { auth } from "@/auth";
 
 const BlogContent = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const session = await auth();
   const { id } = await params;
   const blog = await getBlogWithUsersReadingListEntry(Number(id));
 
@@ -15,21 +17,27 @@ const BlogContent = async ({ params }: { params: Promise<{ id: string }> }) => {
   const readingListEntry = blog.readingList[0];
 
   return (
-    <div>
-      <PageHeader title={blog.title} />
-      <p className="text-gray-500 mb-4 font-semibold">By {blog.author}</p>
+    <div data-testid="blog-detail">
+      <PageHeader title={blog.title} data-testid="blog-title" />
+      <p className="text-gray-500 mb-4 font-semibold" data-testid="blog-author">
+        By {blog.author}
+      </p>
       <div className="mb-4 flex gap-4 items-center">
         <p className="font-semibold">Likes: {blog.likes}</p>
         <form action={incrementBlogLikes}>
           <input type="hidden" name="id" value={blog.id} />
           <Button label="Like" />
         </form>
-        {readingListEntry ? (
+        {readingListEntry && session?.user ? (
           <Button label="Added to reading list" color="green" disabled={true} />
         ) : (
           <form action={blogToReadingList}>
             <input type="hidden" name="id" value={blog.id} />
-            <Button label="Add to reading list" color="green" />
+            <Button
+              label="Add to reading list"
+              color="green"
+              disabled={!session?.user}
+            />
           </form>
         )}
       </div>

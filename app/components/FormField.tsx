@@ -5,6 +5,7 @@ interface FormFieldProps {
   required?: boolean;
   defaultValue?: string;
   errorMessage?: string;
+  dataTestId?: string;
 }
 
 export default function FormField({
@@ -14,6 +15,7 @@ export default function FormField({
   required,
   defaultValue,
   errorMessage,
+  dataTestId,
 }: FormFieldProps) {
   return (
     <div>
@@ -27,7 +29,11 @@ export default function FormField({
           className="mt-1 block w-full border rounded px-3 py-2"
         />
       </label>
-      {errorMessage && <p className="text-red-600">{errorMessage}</p>}
+      {errorMessage && (
+        <p className="text-red-600" data-testid={dataTestId}>
+          {errorMessage}
+        </p>
+      )}
     </div>
   );
 }

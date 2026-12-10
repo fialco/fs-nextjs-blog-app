@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { registerUser } from "../actions/users";
 import PageHeader from "../components/PageHeader";
 import FormField from "../components/FormField";
+import Button from "../components/Button";
 
 const RegisterPage = () => {
   const initialState = {
@@ -28,6 +29,7 @@ const RegisterPage = () => {
           required
           defaultValue={state.values.username}
           errorMessage={state.errors.username}
+          dataTestId="username-error"
         />
         <FormField
           label="Name"
@@ -35,6 +37,7 @@ const RegisterPage = () => {
           required
           defaultValue={state.values.name}
           errorMessage={state.errors.name}
+          dataTestId="name-error"
         />
         <FormField
           label="Password"
@@ -43,21 +46,18 @@ const RegisterPage = () => {
           required
           defaultValue={state.values.password}
           errorMessage={state.errors.password}
+          dataTestId="password-error"
         />
         <FormField
-          label="Confirm password"
+          label="Confirm Password"
           name="passwordConfirm"
           type="password"
           required
           defaultValue={state.values.passwordConfirm}
           errorMessage={state.errors.passwordConfirm}
+          dataTestId="passwordConfirm-error"
         />
-        <button
-          type="submit"
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-        >
-          Register
-        </button>
+        <Button label="Register" />
       </form>
     </div>
   );

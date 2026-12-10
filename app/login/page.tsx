@@ -7,10 +7,12 @@ import PageHeader from "../components/PageHeader";
 import Link from "next/link";
 import FormField from "../components/FormField";
 import Button from "../components/Button";
+import { useNotification } from "../components/NotificationContext";
 
 export default function LoginPage() {
   const router = useRouter();
   const [error, setError] = useState("");
+  const { showNotification } = useNotification();
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,6 +27,7 @@ export default function LoginPage() {
     if (result?.error) {
       setError("Invalid username or password");
     } else {
+      showNotification("Logged in successfully");
       router.push("/");
       router.refresh();
     }
@@ -33,7 +36,11 @@ export default function LoginPage() {
   return (
     <div>
       <PageHeader title="Login" />
-      {error && <p className="text-red-600 mb-4">{error}</p>}
+      {error && (
+        <p className="text-red-600 mb-4" data-testid="error-message">
+          {error}
+        </p>
+      )}
       <form onSubmit={handleSubmit} className="space-y-4">
         <FormField label="Username" name="username" required />
         <FormField label="Password" name="password" type="password" required />

@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { getCurrentUser } from "./session";
 import { db } from "@/db";
-import { blogs } from "@/db/schema";
+import { blogs, readingList } from "@/db/schema";
 
 export const getBlogs = async () => {
   return db.query.blogs.findMany();
@@ -12,9 +12,18 @@ export const getBlogById = async (id: number) => {
 };
 
 export const getBlogWithUsersReadingListEntry = async (id: number) => {
+  const user = await getCurrentUser();
+  if (!user) {
+    // Hacky solution to always return an empty readingList for not logged in users to keep consistent typing for blog
+    return db.query.blogs.findFirst({
+      where: eq(blogs.id, id),
+      with: { readingList: { where: eq(readingList.userId, -1) } },
+    });
+  }
+
   return db.query.blogs.findFirst({
     where: eq(blogs.id, id),
-    with: { readingList: true },
+    with: { readingList: { where: eq(readingList.userId, user.id) } },
   });
 };
 

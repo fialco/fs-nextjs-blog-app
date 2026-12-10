@@ -43,7 +43,7 @@ const BlogsContent = async ({
                   >
                     {blog.title}
                   </Link>{" "}
-                  by {blog.author} -- Likes: {blog.likes}
+                  by {blog.author} with {blog.likes} likes
                 </li>
               ))
           : []}

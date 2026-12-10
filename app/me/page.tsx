@@ -1,4 +1,4 @@
-import { unauthorized } from "next/navigation";
+import { redirect } from "next/navigation";
 import { generateToken, markBlogRead } from "../actions/me";
 import PageHeader from "../components/PageHeader";
 import Button from "../components/Button";
@@ -11,7 +11,7 @@ const MeContent = async () => {
   const user = await getCurrentUser();
 
   if (!user) {
-    unauthorized();
+    redirect("/login");
   }
 
   const readingList = await getUsersReadingList(user.id);
@@ -35,6 +35,7 @@ const MeContent = async () => {
         <div
           key={blog.id}
           className="bg-gray-200 p-3 mb-4 flex gap-2 items-center justify-between"
+          data-testid="unread-section"
         >
           <Link
             href={`/blogs/${blog.blog.id}`}
@@ -50,7 +51,11 @@ const MeContent = async () => {
       ))}
       <p className="mb-4 font-semibold">Read ({readBlogs.length})</p>
       {readBlogs.map((blog) => (
-        <div key={blog.id} className="bg-gray-200 p-3 mb-4">
+        <div
+          key={blog.id}
+          className="bg-gray-200 p-3 mb-4"
+          data-testid="read-section"
+        >
           <Link
             href={`/blogs/${blog.blog.id}`}
             className="text-blue-600 hover:underline"
@@ -62,7 +67,7 @@ const MeContent = async () => {
       <hr />
       <h3 className="text-2xl font-bold my-4">API Token</h3>
       <p className="text-gray-500 mb-4">Current token:</p>
-      <div className="bg-gray-200 mb-4 p-2">
+      <div className="bg-gray-200 mb-4 p-2" data-testid="token">
         {user.token ?? "No token has been generated"}
       </div>
       <form action={generateToken}>

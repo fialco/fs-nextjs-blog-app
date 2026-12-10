@@ -45,13 +45,13 @@ const NewBlog = () => {
           errorMessage={state.errors.author}
         />
         <FormField
-          label="Url"
+          label="URL"
           name="url"
           required
           defaultValue={state.values.url}
           errorMessage={state.errors.url}
         />
-        <Button label="Create" />
+        <Button label="Create" dataTestId="create-blog-button" />
       </form>
     </div>
   );
