@@ -1,8 +1,5 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-test-results/
-.env.test
-
 # dependencies
 /node_modules
 /.pnp
@@ -10,6 +7,7 @@ test-results/
 
 # testing
 /coverage
+test-results/
 
 # next.js
 /.next/
@@ -30,6 +28,7 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
+.env.test
 
 # vercel
 .vercel

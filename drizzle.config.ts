@@ -2,7 +2,7 @@ import { defineConfig } from "drizzle-kit";
 import * as dotenv from "dotenv";
 
 // Load .env.test in test environment, otherwise .env.local
-const envFile = process.env.NODE_ENV === "test" ? ".env.test" : ".env.local";
+const envFile = process.env.CI ? ".env.test" : ".env.local";
 dotenv.config({ path: envFile });
 
 export default defineConfig({

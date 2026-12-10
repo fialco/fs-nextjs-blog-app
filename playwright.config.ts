@@ -1,8 +1,11 @@
-import { defineConfig } from "@playwright/test"
-import dotenv from "dotenv"
+import { defineConfig } from "@playwright/test";
+import dotenv from "dotenv";
 
 // Load .env.test in CI, otherwise .env.local
-dotenv.config({ path: process.env.CI ? ".env.test" : ".env.local", quiet: true })
+dotenv.config({
+  path: process.env.CI ? ".env.test" : ".env.local",
+  quiet: true,
+});
 
 export default defineConfig({
   testDir: "./tests",
@@ -19,4 +22,4 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
   },
-})
+});
