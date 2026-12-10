@@ -30,40 +30,39 @@ const MeContent = async () => {
       </div>
       <hr />
       <h3 className="text-2xl font-bold my-4">Reading List</h3>
-      <p className="mb-4 font-semibold">Unread ({unreadBlogs.length})</p>
-      {unreadBlogs.map((blog) => (
-        <div
-          key={blog.id}
-          className="bg-gray-200 p-3 mb-4 flex gap-2 items-center justify-between"
-          data-testid="unread-section"
-        >
-          <Link
-            href={`/blogs/${blog.blog.id}`}
-            className="text-blue-600 hover:underline"
+      <div data-testid="unread-section">
+        <p className="mb-4 font-semibold">Unread ({unreadBlogs.length})</p>
+        {unreadBlogs.map((blog) => (
+          <div
+            key={blog.id}
+            className="bg-gray-200 p-3 mb-4 flex gap-2 items-center justify-between"
           >
-            {blog.blog.title}
-          </Link>
-          <form action={markBlogRead}>
-            <input type="hidden" name="blogId" value={blog.blog.id} />
-            <Button label="Mark as read" color="green" />
-          </form>
-        </div>
-      ))}
-      <p className="mb-4 font-semibold">Read ({readBlogs.length})</p>
-      {readBlogs.map((blog) => (
-        <div
-          key={blog.id}
-          className="bg-gray-200 p-3 mb-4"
-          data-testid="read-section"
-        >
-          <Link
-            href={`/blogs/${blog.blog.id}`}
-            className="text-blue-600 hover:underline"
-          >
-            {blog.blog.title}
-          </Link>{" "}
-        </div>
-      ))}
+            <Link
+              href={`/blogs/${blog.blog.id}`}
+              className="text-blue-600 hover:underline"
+            >
+              {blog.blog.title}
+            </Link>
+            <form action={markBlogRead}>
+              <input type="hidden" name="blogId" value={blog.blog.id} />
+              <Button label="Mark as read" color="green" />
+            </form>
+          </div>
+        ))}
+      </div>
+      <div data-testid="read-section">
+        <p className="mb-4 font-semibold">Read ({readBlogs.length})</p>
+        {readBlogs.map((blog) => (
+          <div key={blog.id} className="bg-gray-200 p-3 mb-4">
+            <Link
+              href={`/blogs/${blog.blog.id}`}
+              className="text-blue-600 hover:underline"
+            >
+              {blog.blog.title}
+            </Link>{" "}
+          </div>
+        ))}
+      </div>
       <hr />
       <h3 className="text-2xl font-bold my-4">API Token</h3>
       <p className="text-gray-500 mb-4">Current token:</p>

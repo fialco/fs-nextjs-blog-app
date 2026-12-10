@@ -423,7 +423,9 @@ test.describe("Blog Application", () => {
       // Should now show empty unread section
       await expect(page.getByText("Unread (0)")).toBeVisible();
       await expect(page.getByText("Read (1)")).toBeVisible();
-      await expect(page.getByTestId("unread-section")).toBeHidden();
+      await expect(page.getByTestId("unread-section")).not.toContainText(
+        "Test Blog",
+      );
       await expect(page.getByTestId("read-section")).toContainText("Test Blog");
     });
 
